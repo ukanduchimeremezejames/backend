@@ -1,8 +1,7 @@
-# GRNBenchFlow — Minimal FastAPI Backend
+# WebGenie's FastAPI Backend
 
-This scaffold is a minimal, runnable FastAPI backend inspired by the GRNBenchFlow description.
-
-Quick start (recommended - uses SQLite):
+This scaffold is a minimal, runnable FastAPI backend built upon Beeline
+As a quick start, I recommendt the use of SQLite.
 
 1. Create and activate a virtualenv (Windows PowerShell):
    python -m venv .venv
