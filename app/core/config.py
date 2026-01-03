@@ -40,8 +40,11 @@ settings = Settings()
 
 # Normalize sqlite URL to use an async driver (aiosqlite) if user provided a sync sqlite URL
 try:
-    if isinstance(settings.DATABASE_URL, str) and settings.DATABASE_URL.startswith("sqlite://") and not settings.DATABASE_URL.startswith("sqlite+aiosqlite://"):
-        # Convert first occurrence of sqlite:// to sqlite+aiosqlite:// to enable SQLAlchemy asyncio extension
-        settings.DATABASE_URL = settings.DATABASE_URL.replace("sqlite://", "sqlite+aiosqlite://", 1)
+    env_db = os.environ.get("DATABASE_URL")
+    if isinstance(env_db, str) and env_db.startswith("sqlite://") and not env_db.startswith("sqlite+aiosqlite://"):
+        fixed = env_db.replace("sqlite://", "sqlite+aiosqlite://", 1)
+        os.environ["DATABASE_URL"] = fixed
+        # Recreate settings so the normalized value is used
+        settings = Settings()
 except Exception:
     pass
