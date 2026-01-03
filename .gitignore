@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+*.pyc
+dev.db
+/uploads/
+beeline_repo/
